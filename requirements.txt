@@ -1,0 +1,10 @@
+streamlit
+pandas
+cx-Oracle
+pymysql
+sqlalchemy
+streamlit-option-menu
+Pillow
+reportlab
+cryptography
+oracledb

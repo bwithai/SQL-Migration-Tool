@@ -1,0 +1,41 @@
+{
+  "oracle": {
+    "host": "localhost",
+    "port": 1521,
+    "service_name": "XE",
+    "username": "psp",
+    "password": "psp",
+    "description": "Oracle database connection settings"
+  },
+  "mysql": {
+    "host": "localhost",
+    "port": 3306,
+    "database": "db_psp",
+    "username": "root",
+    "password": "",
+    "description": "MySQL database connection settings"
+  },
+  "migration": {
+    "batch_size": 1000,
+    "enable_logging": true,
+    "truncate_target": false,
+    "date_format": "%Y-%m-%d",
+    "error_strategy": "Ask User",
+    "max_errors": 10,
+    "parallel_tables": false,
+    "connection_pool_size": 5,
+    "description": "Migration settings and preferences"
+  },
+  "transformations": {
+    "boolean_mapping": {
+      "Y": true,
+      "N": false,
+      "description": "Y/N to True/False conversion"
+    },
+    "date_formats": {
+      "oracle_format": "DD-MON-YYYY",
+      "mysql_format": "%Y-%m-%d",
+      "description": "Date format conversion settings"
+    }
+  }
+} 
