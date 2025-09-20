@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  sql-migration-tool:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: migration-tool
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Mount entire codebase for development (changes reflected immediately)
+      - .:/app
+      # Exclude node_modules and other build artifacts
+      - /app/__pycache__
+      - /app/.git
+    restart: unless-stopped
+    networks:
+      - migration-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: MySQL service for testing
+  mysql:
+    image: mysql:8
+    container_name: psp-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: migration_db
+      MYSQL_USER: migration_user
+      MYSQL_PASSWORD: migration_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - migration-network
+
+
+networks:
+  migration-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local

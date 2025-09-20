@@ -1,0 +1,96 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git files
+.git/
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# Log files
+*.log
+debug_*.log
+
+# Test files
+test_*.py
+*_test.py
+
+# Backup files
+*_backup.py
+*.bak
+
+# Local development files
+.env
+.env.local
+config.json
+local_config.json
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Lock files (keep requirements.txt but ignore lock files)
+uv.lock
+poetry.lock
+Pipfile.lock
+
+# Docker files (avoid recursive copying)
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+
+# Batch/shell scripts (keep them as they might be useful in container)
+# *.bat
+# *.sh
+
+# Large data files that shouldn't be in container
+*.csv
+*.xlsx
+*.xls
+large_data/
+
+# Migration output that will be generated at runtime (keep directories but not files)
+migrated_files/*
+!migrated_files/.gitkeep
+
+# Temporary blob files (keep directories but not files)
+temp_blob_files/*
+!temp_blob_files/.gitkeep
+
+# Virtual environment (don't copy local venv)
+.venv/
+venv/
+env/
+
+# Any local configuration or secrets
+secrets/
+credentials/
